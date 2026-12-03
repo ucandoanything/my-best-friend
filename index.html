@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Best Friend — Cute English Vocabulary Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Quicksand for warm, rounded readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', 'sans-serif'],
+            display: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F1E5',
+              200: '#EFE4D0',
+              300: '#E2D1B5',
+            },
+            butter: {
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              400: '#F59E0B',
+              500: '#D97706',
+            },
+            apricot: {
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              300: '#FDBA74',
+              500: '#EA580C',
+            },
+            cocoa: {
+              400: '#9A7B62',
+              500: '#785A43',
+              600: '#5E4431',
+              700: '#4A3728',
+              800: '#36271C',
+            }
+          },
+          boxShadow: {
+            'cozy': '0 10px 25px -5px rgba(74, 55, 40, 0.08), 0 4px 10px -2px rgba(74, 55, 40, 0.04)',
+            'cozy-lg': '0 16px 36px -6px rgba(74, 55, 40, 0.12), 0 6px 14px -3px rgba(74, 55, 40, 0.05)',
+            'chunky': '0 4px 0 0 #CBB799',
+            'chunky-amber': '0 4px 0 0 #B45309',
+            'chunky-cocoa': '0 4px 0 0 #2D2016',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #4A3728;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle warm Japanese picture-book paper dot texture */
+    .bg-storybook-paper {
+      background-image: radial-gradient(#E2D1B5 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+    }
+
+    /* Tactile chunky button physics */
+    .btn-chunky {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+    .btn-chunky:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(74, 55, 40, 0.3);
+    }
+
+    /* 3D Card Flip Mechanics for Memory Match */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Gentle animations */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+      75% { transform: rotate(-2deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-wiggle {
+      animation: wiggle 0.4s ease-in-out;
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream-50 bg-storybook-paper flex flex-col justify-between selection:bg-butter-200 selection:text-cocoa-800">
+
+  <!-- =====================================================================
+       TOP HEADER & MODE NAVIGATION
+  ====================================================================== -->
+  <header class="w-full bg-cream-100/95 backdrop-blur-md border-b-2 border-cream-300 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- Brand Title & Mascot Badge -->
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-butter-200 border-2 border-cocoa-700/20 flex items-center justify-center shadow-sm overflow-hidden">
+            <!-- Cute mini mascot icon -->
+            <svg viewBox="0 0 64 64" class="w-9 h-9">
+              <circle cx="32" cy="34" r="20" fill="#FFE6D0" stroke="#4A3728" stroke-width="3"/>
+              <path d="M13 30 C13 15, 51 15, 51 30 C46 23, 38 22, 32 24 C25 22, 18 23, 13 30 Z" fill="#6B4F3A" stroke="#4A3728" stroke-width="2.5"/>
+              <circle cx="25" cy="34" r="2.6" fill="#4A3728"/>
+              <circle cx="39" cy="34" r="2.6" fill="#4A3728"/>
+              <ellipse cx="20" cy="39" rx="3.5" ry="2" fill="#FDBA74" opacity="0.8"/>
+              <ellipse cx="44" cy="39" rx="3.5" ry="2" fill="#FDBA74" opacity="0.8"/>
+              <path d="M27 40 Q32 45 37 40" fill="none" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-cocoa-800 leading-tight">My Best Friend</h1>
+            <p class="text-xs text-cocoa-500 font-bold">Cute English Picture-Book Games (K3–Age 8)</p>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Sound + Word Cards buttons -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="openDictionaryModal()" class="btn-chunky px-3 py-2 rounded-xl bg-apricot-100 border border-apricot-300 text-cocoa-800 text-xs font-extrabold">
+            📖 Words
+          </button>
+          <button onclick="toggleMute()" class="btn-chunky p-2 rounded-xl bg-cream-200 border border-cream-300 text-cocoa-800 text-xs font-extrabold" aria-label="Toggle Sound">
+            <span class="sound-icon-text">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Utility Controls -->
+      <div class="flex items-center gap-2 w-full md:w-auto justify-between md:justify-end">
+        <nav aria-label="Game Modes" class="flex items-center bg-cream-200/90 p-1 rounded-2xl border border-cream-300 flex-grow md:flex-grow-0">
+          <button id="nav-memory" onclick="switchMode('memory')" class="mode-tab flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-cocoa-700 text-cream-50 shadow-sm">
+            🃏 1. Memory Match
+          </button>
+          <button id="nav-quiz" onclick="switchMode('quiz')" class="mode-tab flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-cocoa-600 hover:text-cocoa-800 hover:bg-cream-100/70">
+            ✏️ 2. Sentence Quiz
+          </button>
+        </nav>
+
+        <!-- Desktop Word Cards Dictionary & Sound Buttons -->
+        <div class="hidden md:flex items-center gap-2">
+          <button onclick="openDictionaryModal()" class="btn-chunky flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-apricot-100 hover:bg-apricot-200/80 border border-apricot-300 text-cocoa-800 text-xs sm:text-sm font-extrabold shadow-sm">
+            <span>📖 Word Cards (13)</span>
+          </button>
+          <button onclick="toggleMute()" class="btn-chunky flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-200 hover:bg-cream-300/70 border border-cream-300 text-cocoa-800 text-xs sm:text-sm font-extrabold">
+            <span class="sound-icon-text">🔊</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ====================================================================== -->
+  <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-7 flex flex-col">
+
+    <!-- ===================================================================
+         GAME 1: MEMORY MATCH (Picture-to-Word Flipping Cards)
+    ==================================================================== -->
+    <section id="view-memory" class="game-section animate-pop flex-grow flex flex-col">
+      <!-- Top Control & Stats Strip -->
+      <div class="bg-cream-100 border-2 border-cream-300 rounded-3xl p-4 sm:px-6 mb-5 shadow-cozy flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-butter-200 border border-butter-400/50 text-cocoa-800 text-xs font-extrabold mb-1">
+            🃏 Picture-to-Word Memory
+          </span>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-cocoa-800">
+            Match each picture with its English word!
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Difficulty Toggle -->
+          <div class="flex items-center bg-cream-200 p-1 rounded-xl border border-cream-300 text-xs font-extrabold">
+            <button id="diff-easy" onclick="setMemoryDifficulty(6)" class="px-3 py-1.5 rounded-lg bg-butter-300 text-cocoa-800 shadow-sm transition">
+              Easy (6 Pairs)
+            </button>
+            <button id="diff-hard" onclick="setMemoryDifficulty(8)" class="px-3 py-1.5 rounded-lg text-cocoa-600 hover:text-cocoa-800 transition">
+              Challenge (8 Pairs)
+            </button>
+          </div>
+
+          <!-- Stats Pill -->
+          <div class="flex items-center gap-3 bg-cream-50 border border-cream-300 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-cocoa-700">
+            <span>Pairs: <strong id="mem-pairs-found" class="text-butter-500">0/6</strong></span>
+            <span class="text-cream-300">|</span>
+            <span>Flips: <strong id="mem-moves" class="text-cocoa-800">0</strong></span>
+          </div>
+
+          <!-- Restart Button -->
+          <button onclick="initMemoryGame()" class="btn-chunky bg-cocoa-700 hover:bg-cocoa-800 text-cream-50 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow-chunky-cocoa">
+            🔄 New Cards
+          </button>
+        </div>
+      </div>
+
+      <!-- Memory Card Grid -->
+      <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 my-auto">
+        <!-- Populated dynamically with cute Japanese illustration & word cards -->
+      </div>
+
+      <!-- Memory Victory Banner (Hidden until all pairs matched) -->
+      <div id="memory-win-banner" class="hidden mt-6 bg-butter-100 border-2 border-butter-400 rounded-3xl p-6 text-center shadow-cozy-lg animate-pop">
+        <div class="text-4xl mb-2">🎉🌟🎉</div>
+        <h3 class="font-display font-bold text-2xl text-cocoa-800 mb-1">Hooray! You Matched Every Friend!</h3>
+        <p id="memory-win-stats" class="text-sm sm:text-base text-cocoa-600 font-bold mb-4">
+          You found all pairs!
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="initMemoryGame()" class="btn-chunky bg-butter-300 hover:bg-butter-400/90 text-cocoa-800 font-extrabold px-6 py-3 rounded-2xl border border-butter-500/40 shadow-chunky-amber text-sm sm:text-base">
+            🔄 Play Again
+          </button>
+          <button onclick="switchMode('quiz')" class="btn-chunky bg-cocoa-700 hover:bg-cocoa-800 text-cream-50 font-extrabold px-6 py-3 rounded-2xl shadow-chunky-cocoa text-sm sm:text-base">
+            Try Sentence Quiz →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GAME 2: SENTENCE QUIZ ("He/She is ___." & "He/She has ___.")
+    ==================================================================== -->
+    <section id="view-quiz" class="game-section hidden animate-pop flex-grow flex flex-col">
+      <!-- Progress & Stars Header -->
+      <div class="bg-cream-100 border-2 border-cream-300 rounded-2xl p-3.5 sm:px-5 mb-5 shadow-cozy flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-grow">
+          <span id="quiz-progress-label" class="text-xs font-extrabold uppercase tracking-wider text-cocoa-600 whitespace-nowrap">
+            Question 1 of 10
+          </span>
+          <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden border border-cream-300">
+            <div id="quiz-progress-bar" class="h-full bg-butter-500 rounded-full transition-all duration-500" style="width: 10%;"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 bg-butter-100 border border-butter-300 px-3.5 py-1 rounded-full shrink-0">
+          <span class="text-sm">⭐</span>
+          <span class="text-xs sm:text-sm font-extrabold text-cocoa-800">Stars: <span id="quiz-stars">0</span></span>
+        </div>
+      </div>
+
+      <!-- Main Quiz Card -->
+      <div id="quiz-card-container" class="bg-cream-100 border-2 border-cream-300 rounded-3xl p-5 sm:p-8 shadow-cozy-lg flex-grow flex flex-col justify-between">
+        
+        <!-- Top Grammar Tag & Instructions -->
+        <div class="text-center mb-3">
+          <span id="quiz-pattern-badge" class="inline-block px-3.5 py-1 rounded-full bg-apricot-100 border border-apricot-300 text-cocoa-800 text-xs font-extrabold">
+            Pattern: He / She is + adjective
+          </span>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-cocoa-800 mt-2">
+            Look at the picture and complete the sentence!
+          </h2>
+        </div>
+
+        <!-- Center Picture-Book Illustration + Sentence Box -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-5 sm:gap-7 my-2">
+          
+          <!-- Cute Japanese Storybook Frame -->
+          <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-cream-50 border-2 border-butter-400/80 shadow-cozy p-3 flex items-center justify-center shrink-0 animate-float">
+            <div id="quiz-illustration-slot" class="w-full h-full flex items-center justify-center">
+              <!-- SVG injected here -->
+            </div>
+          </div>
+
+          <!-- Sentence Prompt & Audio Controls -->
+          <div class="flex-grow text-center md:text-left max-w-md w-full">
+            <div class="bg-cream-50 border-2 border-cream-300 rounded-2xl p-4 sm:p-5 shadow-sm mb-3">
+              <p id="quiz-sentence-display" class="font-display font-bold text-xl sm:text-2xl text-cocoa-800 leading-snug">
+                She is <span class="inline-block min-w-[100px] border-b-4 border-dashed border-butter-500 text-butter-500 px-2">______</span> .
+              </p>
+              <p id="quiz-sub-hint" class="text-xs sm:text-sm text-cocoa-500 font-bold mt-2">
+                💡 Look closely at the picture!
+              </p>
+            </div>
+
+            <!-- Listen Buttons -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+              <button onclick="speakCurrentQuizPrompt(false)" class="btn-chunky flex items-center gap-1.5 bg-butter-300 hover:bg-butter-400/90 text-cocoa-800 font-extrabold px-4 py-2.5 rounded-xl border border-butter-500/40 shadow-chunky-amber text-xs sm:text-sm">
+                <span>🔊 Listen</span>
+              </button>
+              <button onclick="speakCurrentQuizPrompt(true)" class="btn-chunky flex items-center gap-1.5 bg-cream-200 hover:bg-cream-300/80 text-cocoa-700 font-extrabold px-3.5 py-2.5 rounded-xl border border-cream-300 shadow-chunky text-xs sm:text-sm">
+                <span>🐢 Slow</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Answer Buttons -->
+        <div id="quiz-options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Feedback & Next Question Bar -->
+        <div id="quiz-feedback-bar" class="mt-5 min-h-[56px] flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <p class="text-xs sm:text-sm text-cocoa-500 font-bold">Tap the best word to finish the sentence!</p>
+        </div>
+      </div>
+
+      <!-- Quiz End Summary Card -->
+      <div id="quiz-complete-card" class="hidden bg-cream-100 border-2 border-cream-300 rounded-3xl p-8 sm:p-10 shadow-cozy-lg text-center max-w-lg mx-auto my-auto animate-pop">
+        <div class="w-20 h-20 rounded-3xl bg-butter-200 border-2 border-butter-400 flex items-center justify-center mx-auto mb-4 text-4xl shadow-sm">
+          🏆
+        </div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-butter-100 border border-butter-300 text-cocoa-800 text-xs font-extrabold mb-2">
+          Superstar Reader!
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa-800 mb-2">
+          You Finished the Quiz!
+        </h2>
+        <p id="quiz-final-message" class="text-sm sm:text-base text-cocoa-600 font-bold mb-6">
+          You earned 10 stars describing your best friend!
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="initQuizGame()" class="btn-chunky w-full sm:w-auto bg-butter-300 hover:bg-butter-400/90 text-cocoa-800 font-extrabold px-6 py-3.5 rounded-2xl border border-butter-500/40 shadow-chunky-amber text-sm">
+            🔄 Play Again
+          </button>
+          <button onclick="switchMode('memory')" class="btn-chunky w-full sm:w-auto bg-cocoa-700 hover:bg-cocoa-800 text-cream-50 font-extrabold px-6 py-3.5 rounded-2xl shadow-chunky-cocoa text-sm">
+            🃏 Play Memory Match
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       PICTURE DICTIONARY MODAL ("Word Cards" for all 13 Vocabulary Words)
+  ====================================================================== -->
+  <div id="dictionary-modal" class="fixed inset-0 z-50 hidden bg-cocoa-800/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-50 border-2 border-cream-300 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-cozy-lg animate-pop overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-cream-100 px-5 sm:px-7 py-4 border-b border-cream-300 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl text-cocoa-800">📖 My Best Friend — Word Cards</h3>
+          <p class="text-xs sm:text-sm text-cocoa-500 font-bold">Tap any cute picture card to hear the English word!</p>
+        </div>
+        <button onclick="closeDictionaryModal()" class="btn-chunky w-10 h-10 rounded-2xl bg-cream-200 hover:bg-cream-300 text-cocoa-800 font-extrabold text-lg flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Grid of All 13 Cards -->
+      <div id="dictionary-grid" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full py-3.5 px-6 text-center text-xs text-cocoa-500 font-bold">
+    My Best Friend • Cute Japanese Picture-Book English Studio
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CUTE JAPANESE SVG ARTWORK ENGINE, VOCABULARY & GAME LOGIC
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CUTE JAPANESE PICTURE-BOOK SVG ARTWORK GENERATOR
+    // Hand-crafted pastel fills, soft dark-brown outlines (#4A3728), rosy cheeks,
+    // and unmistakable visual storytelling for all 13 target vocabulary words.
+    // =========================================================================
+    function getCuteIllustrationSVG(id) {
+      const S = '#4A3728'; // Warm roasted brown outline
+      const skin = '#FFE7D1';
+      const skin2 = '#FAD5B8';
+      const cheek = '#FDBA74';
+
+      const artworks = {
+        // 1. TALL: Tall friendly boy reaching the clouds/top of ruler next to a tiny buddy
+        tall: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <!-- Soft background circle -->
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Height ruler on right -->
+            <rect x="124" y="18" width="14" height="126" rx="5" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <line x1="124" y1="36" x2="132" y2="36" stroke="${S}" stroke-width="2.5"/>
+            <line x1="124" y1="58" x2="130" y2="58" stroke="${S}" stroke-width="2.5"/>
+            <line x1="124" y1="80" x2="132" y2="80" stroke="${S}" stroke-width="2.5"/>
+            <line x1="124" y1="102" x2="130" y2="102" stroke="${S}" stroke-width="2.5"/>
+            <line x1="124" y1="124" x2="132" y2="124" stroke="${S}" stroke-width="2.5"/>
+            <!-- Upward arrow -->
+            <path d="M112 52 L112 22 M105 29 L112 21 L119 29" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Tiny buddy on left for clear height contrast -->
+            <rect x="26" y="114" width="20" height="22" rx="8" fill="#E2D1B5" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="36" cy="100" r="13" fill="${skin}" stroke="${S}" stroke-width="2.5"/>
+            <path d="M24 98 C25 86, 47 86, 48 98 Z" fill="#785A43" stroke="${S}" stroke-width="2.2"/>
+            <circle cx="32" cy="100" r="1.8" fill="${S}"/>
+            <circle cx="40" cy="100" r="1.8" fill="${S}"/>
+            <path d="M33 105 Q36 108 39 105" fill="none" stroke="${S}" stroke-width="2" stroke-linecap="round"/>
+            <!-- TALL Kid in center -->
+            <rect x="68" y="106" width="9" height="36" rx="4" fill="#5E4431" stroke="${S}" stroke-width="2.6"/>
+            <rect x="83" y="106" width="9" height="36" rx="4" fill="#5E4431" stroke="${S}" stroke-width="2.6"/>
+            <rect x="64" y="62" width="32" height="48" rx="13" fill="#FDBA74" stroke="${S}" stroke-width="2.8"/>
+            <!-- Waving long arms -->
+            <path d="M64 70 L50 54" stroke="${S}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 70 L50 54" stroke="${skin}" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M96 70 L108 50" stroke="${S}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M96 70 L108 50" stroke="${skin}" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="80" cy="40" r="21" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M60 36 C61 18, 99 18, 100 36 C94 28, 86 28, 80 30 C74 28, 66 28, 60 36 Z" fill="#4A3728" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="73" cy="40" r="2.6" fill="${S}"/>
+            <circle cx="87" cy="40" r="2.6" fill="${S}"/>
+            <ellipse cx="68" cy="45" rx="3.5" ry="2" fill="${cheek}"/>
+            <ellipse cx="92" cy="45" rx="3.5" ry="2" fill="${cheek}"/>
+            <path d="M75 46 Q80 51 85 46" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 2. SHORT: Cute little kid standing beside a tall sunflower looking up happily
+        short: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FFEDD5"/>
+            <!-- Tall sunflower on right for contrast -->
+            <path d="M116 142 L116 54" stroke="#65A30D" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="105" cy="96" rx="10" ry="5" transform="rotate(-25 105 96)" fill="#84CC16" stroke="${S}" stroke-width="2.2"/>
+            <circle cx="116" cy="46" r="18" fill="#FCD34D" stroke="${S}" stroke-width="2.6"/>
+            <circle cx="116" cy="46" r="9" fill="#785A43" stroke="${S}" stroke-width="2.2"/>
+            <!-- Downward height arrow -->
+            <path d="M40 54 L40 82 M33 75 L40 83 L47 75" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- SHORT cute kid -->
+            <rect x="62" y="126" width="9" height="16" rx="4" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <rect x="75" y="126" width="9" height="16" rx="4" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <rect x="58" y="102" width="30" height="26" rx="12" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <circle cx="73" cy="82" r="20" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <!-- Pigtails -->
+            <circle cx="52" cy="76" r="7" fill="#785A43" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="94" cy="76" r="7" fill="#785A43" stroke="${S}" stroke-width="2.4"/>
+            <path d="M54 78 C55 60, 91 60, 92 78 C85 71, 61 71, 54 78 Z" fill="#785A43" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="67" cy="82" r="2.6" fill="${S}"/>
+            <circle cx="80" cy="82" r="2.6" fill="${S}"/>
+            <ellipse cx="62" cy="87" rx="3.5" ry="2" fill="${cheek}"/>
+            <ellipse cx="84" cy="87" rx="3.5" ry="2" fill="${cheek}"/>
+            <path d="M69 88 Q73.5 93 78 88" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 3. FAT: Cute chubby, round-bellied kid happily holding a big yummy snack
+        fat: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Legs -->
+            <rect x="60" y="124" width="12" height="18" rx="6" fill="#5E4431" stroke="${S}" stroke-width="2.8"/>
+            <rect x="88" y="124" width="12" height="18" rx="6" fill="#5E4431" stroke="${S}" stroke-width="2.8"/>
+            <!-- Big round chubby body -->
+            <ellipse cx="80" cy="100" rx="38" ry="30" fill="#FDBA74" stroke="${S}" stroke-width="3"/>
+            <!-- Cute chubby arms -->
+            <ellipse cx="42" cy="96" rx="9" ry="13" transform="rotate(20 42 96)" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <ellipse cx="118" cy="96" rx="9" ry="13" transform="rotate(-20 118 96)" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <!-- Big yummy apple/bun in hand -->
+            <circle cx="116" cy="84" r="11" fill="#F87171" stroke="${S}" stroke-width="2.5"/>
+            <path d="M116 73 Q120 67 124 71" fill="none" stroke="#65A30D" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Round chubby face -->
+            <ellipse cx="80" cy="52" rx="28" ry="24" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M54 46 C56 26, 104 26, 106 46 C96 38, 64 38, 54 46 Z" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="70" cy="52" r="2.8" fill="${S}"/>
+            <circle cx="90" cy="52" r="2.8" fill="${S}"/>
+            <ellipse cx="62" cy="58" rx="5" ry="3" fill="${cheek}"/>
+            <ellipse cx="98" cy="58" rx="5" ry="3" fill="${cheek}"/>
+            <path d="M73 59 Q80 66 87 59" fill="none" stroke="${S}" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 4. THIN: Slender, slim kid happily jumping with a jump rope
+        thin: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#F7F1E5"/>
+            <!-- Jump rope arc -->
+            <path d="M48 86 C36 144, 124 144, 112 86" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>
+            <!-- Slim legs -->
+            <rect x="72" y="106" width="6" height="30" rx="3" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <rect x="82" y="106" width="6" height="30" rx="3" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <!-- Narrow slim torso -->
+            <rect x="69" y="66" width="22" height="42" rx="10" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <!-- Slim arms -->
+            <path d="M69 74 L48 86" stroke="${S}" stroke-width="6" stroke-linecap="round"/>
+            <path d="M69 74 L48 86" stroke="${skin}" stroke-width="3" stroke-linecap="round"/>
+            <path d="M91 74 L112 86" stroke="${S}" stroke-width="6" stroke-linecap="round"/>
+            <path d="M91 74 L112 86" stroke="${skin}" stroke-width="3" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="80" cy="44" r="19" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M61 40 C63 23, 97 23, 99 40 C91 33, 69 33, 61 40 Z" fill="#6B4F3A" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="74" cy="44" r="2.5" fill="${S}"/>
+            <circle cx="86" cy="44" r="2.5" fill="${S}"/>
+            <ellipse cx="69" cy="49" rx="3.2" ry="1.8" fill="${cheek}"/>
+            <ellipse cx="91" cy="49" rx="3.2" ry="1.8" fill="${cheek}"/>
+            <path d="M75 50 Q80 55 85 50" fill="none" stroke="${S}" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 5. LONG HAIR: Cute girl with long flowing silky hair and ribbons
+        "long hair": `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="52" fill="#FFEDD5"/>
+            <!-- 1. Back hair layer: Full rounded crown + flowing long hair locks behind neck, body & shoulders -->
+            <path d="M36 46 C36 21, 84 21, 84 46 C94 64, 95 88, 90 102 C87 107, 78 106, 76 98 L74 72 L46 72 L44 98 C42 106, 33 107, 30 102 C25 88, 26 64, 36 46 Z" fill="#4A3728" stroke="#36271C" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Subtle vertical hair strand highlights on back locks -->
+            <path d="M33 62 C30 76, 31 90, 34 99" fill="none" stroke="#6B4F3B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M87 62 C90 76, 89 90, 86 99" fill="none" stroke="#6B4F3B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 2. Neck, little arms & cute pastel yellow collared dress in front of back hair -->
+            <rect x="55" y="65" width="10" height="8" rx="3" fill="#FFE4C8" stroke="#4A3728" stroke-width="2.2"/>
+            <path d="M44 76 L37 92" stroke="#4A3728" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M44 76 L37 92" stroke="#FFE4C8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M76 76 L83 92" stroke="#4A3728" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M76 76 L83 92" stroke="#FFE4C8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M45 72 L75 72 L81 102 L39 102 Z" fill="#FDE68A" stroke="#4A3728" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Cute rounded Peter Pan collar -->
+            <path d="M51 72 Q55 78 60 73 Q65 78 69 72" fill="#FFF" stroke="#4A3728" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 3. Head circle -->
+            <circle cx="60" cy="48" r="21" fill="#FFE4C8" stroke="#4A3728" stroke-width="2.5"/>
+            <!-- 4. Cute Japanese picture-book facial features -->
+            <circle cx="53" cy="50" r="2.4" fill="#4A3728"/>
+            <circle cx="67" cy="50" r="2.4" fill="#4A3728"/>
+            <ellipse cx="48" cy="55" rx="3.4" ry="2" fill="#FDBA8C"/>
+            <ellipse cx="72" cy="55" rx="3.4" ry="2" fill="#FDBA8C"/>
+            <path d="M55 56 Q60 61 65 56" fill="none" stroke="#4A3728" stroke-width="2.3" stroke-linecap="round"/>
+            <!-- 5. Front hair layer: Thick, full rounded crown & Japanese-style bangs covering top of head -->
+            <path d="M38 48 C36 22, 84 22, 82 48 C76 39, 67 38, 60 40 C53 38, 44 39, 38 48 Z" fill="#4A3728" stroke="#36271C" stroke-width="2.3" stroke-linejoin="round"/>
+            <!-- Soft fringe & crown shine strand lines -->
+            <line x1="51" y1="30" x2="50" y2="39" stroke="#6B4F3B" stroke-width="1.9" stroke-linecap="round"/>
+            <line x1="60" y1="28" x2="60" y2="39" stroke="#6B4F3B" stroke-width="1.9" stroke-linecap="round"/>
+            <line x1="69" y1="30" x2="70" y2="39" stroke="#6B4F3B" stroke-width="1.9" stroke-linecap="round"/>
+            <!-- Slender front side-locks framing cheeks and resting over shoulders -->
+            <path d="M39 44 C36 58, 37 74, 41 88 C43 84, 44 68, 43 52 Z" fill="#4A3728" stroke="#36271C" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M81 44 C84 58, 83 74, 79 88 C77 84, 76 68, 77 52 Z" fill="#4A3728" stroke="#36271C" stroke-width="2.1" stroke-linejoin="round"/>
+            <!-- Cute small coral-yellow ribbon hairclip on upper right side of bangs -->
+            <path d="M74 31 L81 27 L80 35 Z M74 31 L69 26 L67 33 Z" fill="#FDBA74" stroke="#4A3728" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="74" cy="31" r="2.4" fill="#F59E0B" stroke="#4A3728" stroke-width="1.8"/>
+          </svg>
+        `,
+
+        // 6. CURLY HAIR: Cute kid with bouncy cloud-like curly hair
+        "curly hair": `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Shirt -->
+            <rect x="60" y="98" width="40" height="36" rx="14" fill="#FDBA74" stroke="${S}" stroke-width="2.8"/>
+            <!-- Fluffy curly hair puffs around head -->
+            <g fill="#6B4F3A" stroke="${S}" stroke-width="2.8">
+              <circle cx="52" cy="54" r="14"/>
+              <circle cx="108" cy="54" r="14"/>
+              <circle cx="48" cy="74" r="13"/>
+              <circle cx="112" cy="74" r="13"/>
+              <circle cx="62" cy="38" r="15"/>
+              <circle cx="98" cy="38" r="15"/>
+              <circle cx="80" cy="33" r="16"/>
+            </g>
+            <!-- Face -->
+            <circle cx="80" cy="66" r="24" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <!-- Curly front bangs -->
+            <circle cx="64" cy="46" r="8" fill="#6B4F3A" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="80" cy="44" r="9" fill="#6B4F3A" stroke="${S}" stroke-width="2.4"/>
+            <circle cx="96" cy="46" r="8" fill="#6B4F3A" stroke="${S}" stroke-width="2.4"/>
+            <!-- Eyes & big smile -->
+            <circle cx="72" cy="66" r="2.8" fill="${S}"/>
+            <circle cx="88" cy="66" r="2.8" fill="${S}"/>
+            <ellipse cx="66" cy="72" rx="4" ry="2.2" fill="${cheek}"/>
+            <ellipse cx="94" cy="72" rx="4" ry="2.2" fill="${cheek}"/>
+            <path d="M74 73 Q80 79 86 73" fill="none" stroke="${S}" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 7. CUTE: Adorable kid with sparkling eyes, cat-ear headband, and hearts
+        cute: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FFEDD5"/>
+            <!-- Floating mini hearts -->
+            <path d="M34 48 C34 43, 40 43, 40 48 C40 43, 46 43, 46 48 C46 53, 40 57, 40 57 C40 57, 34 53, 34 48 Z" fill="#FDBA74" stroke="${S}" stroke-width="2"/>
+            <path d="M116 44 C116 40, 121 40, 121 44 C121 40, 126 40, 126 44 C126 48, 121 52, 121 52 C121 52, 116 48, 116 44 Z" fill="#FDBA74" stroke="${S}" stroke-width="2"/>
+            <!-- Outfit -->
+            <rect x="60" y="100" width="40" height="36" rx="15" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <!-- Cat-ear headband -->
+            <polygon points="56,48 52,26 70,38" fill="#FDBA74" stroke="${S}" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="104,48 108,26 90,38" fill="#FDBA74" stroke="${S}" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Head -->
+            <circle cx="80" cy="66" r="26" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M54 64 C54 36, 106 36, 106 64 C96 50, 64 50, 54 64 Z" fill="#6B4F3A" stroke="${S}" stroke-width="2.5"/>
+            <!-- Big sparkling anime/picture-book eyes -->
+            <circle cx="70" cy="67" r="4.5" fill="${S}"/>
+            <circle cx="68.5" cy="65.5" r="1.6" fill="#FFF"/>
+            <circle cx="90" cy="67" r="4.5" fill="${S}"/>
+            <circle cx="88.5" cy="65.5" r="1.6" fill="#FFF"/>
+            <ellipse cx="63" cy="74" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+            <ellipse cx="97" cy="74" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+            <!-- Cute cat-like 'w' smile -->
+            <path d="M74 75 Q77 79 80 75 Q83 79 86 75" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `,
+
+        // 8. KIND: Gentle kid sharing a flower & warm heart with a little puppy
+        kind: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Heart floating above -->
+            <path d="M74 26 C74 20, 82 20, 82 26 C82 20, 90 20, 90 26 C90 33, 82 38, 82 38 C82 38, 74 33, 74 26 Z" fill="#F87171" stroke="${S}" stroke-width="2.3"/>
+            <!-- Kid on left -->
+            <rect x="42" y="96" width="34" height="38" rx="13" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <circle cx="59" cy="66" r="22" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M37 64 C38 40, 80 40, 81 64 C72 54, 46 54, 37 64 Z" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="52" cy="66" r="2.5" fill="${S}"/>
+            <circle cx="66" cy="66" r="2.5" fill="${S}"/>
+            <ellipse cx="47" cy="71" rx="3.5" ry="2" fill="${cheek}"/>
+            <ellipse cx="71" cy="71" rx="3.5" ry="2" fill="${cheek}"/>
+            <path d="M54 73 Q59 78 64 73" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Giving a flower -->
+            <line x1="88" y1="106" x2="88" y2="86" stroke="#65A30D" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="88" cy="83" r="6" fill="#FDBA74" stroke="${S}" stroke-width="2.2"/>
+            <circle cx="88" cy="83" r="2.5" fill="#F59E0B"/>
+            <!-- Cute little puppy on right -->
+            <ellipse cx="114" cy="118" rx="14" ry="16" fill="#E2D1B5" stroke="${S}" stroke-width="2.6"/>
+            <circle cx="114" cy="96" r="14" fill="#EFE4D0" stroke="${S}" stroke-width="2.6"/>
+            <ellipse cx="100" cy="96" rx="4" ry="9" fill="#9A7B62" stroke="${S}" stroke-width="2.3"/>
+            <ellipse cx="128" cy="96" rx="4" ry="9" fill="#9A7B62" stroke="${S}" stroke-width="2.3"/>
+            <circle cx="110" cy="94" r="2" fill="${S}"/>
+            <circle cx="118" cy="94" r="2" fill="${S}"/>
+            <circle cx="114" cy="99" r="2.5" fill="${S}"/>
+          </svg>
+        `,
+
+        // 9. FUNNY: Silly playful kid wearing funny glasses and making a goofy face
+        funny: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FFEDD5"/>
+            <!-- Playful confetti stars -->
+            <circle cx="34" cy="54" r="4" fill="#F59E0B"/>
+            <circle cx="126" cy="50" r="4" fill="#EA580C"/>
+            <circle cx="124" cy="108" r="4" fill="#F59E0B"/>
+            <!-- Striped fun shirt -->
+            <rect x="58" y="100" width="44" height="36" rx="15" fill="#FDBA74" stroke="${S}" stroke-width="2.8"/>
+            <line x1="60" y1="112" x2="100" y2="112" stroke="#FEF3C7" stroke-width="4"/>
+            <line x1="60" y1="124" x2="100" y2="124" stroke="#FEF3C7" stroke-width="4"/>
+            <!-- Head -->
+            <circle cx="80" cy="66" r="25" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <!-- Spiky funny hair -->
+            <path d="M55 58 L52 38 L66 46 L76 30 L85 45 L98 33 L102 48 L110 44 L105 60 Z" fill="#6B4F3A" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Silly star/spiral glasses -->
+            <circle cx="70" cy="64" r="8" fill="#FEF3C7" stroke="#EA580C" stroke-width="2.8"/>
+            <circle cx="90" cy="64" r="8" fill="#FEF3C7" stroke="#EA580C" stroke-width="2.8"/>
+            <line x1="78" y1="64" x2="82" y2="64" stroke="#EA580C" stroke-width="2.8"/>
+            <circle cx="71" cy="64" r="2.5" fill="${S}"/>
+            <circle cx="89" cy="64" r="2.5" fill="${S}"/>
+            <!-- Funny tongue-out laugh -->
+            <path d="M70 76 Q80 86 90 76 Z" fill="#F87171" stroke="${S}" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M77 80 Q80 89 84 80" fill="#FCA5A5" stroke="${S}" stroke-width="2"/>
+          </svg>
+        `,
+
+        // 10. CLEVER: Bright kid solving a puzzle with a glowing lightbulb idea
+        clever: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Glowing Idea Lightbulb top right -->
+            <g transform="translate(112, 22)">
+              <circle cx="14" cy="14" r="11" fill="#FDE68A" stroke="${S}" stroke-width="2.4"/>
+              <rect x="10" y="24" width="8" height="5" rx="2" fill="#E2D1B5" stroke="${S}" stroke-width="2"/>
+              <line x1="14" y1="-2" x2="14" y2="1" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="27" y1="14" x2="30" y2="14" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="24" y1="4" x2="26" y2="2" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <!-- Outfit -->
+            <rect x="58" y="98" width="44" height="36" rx="14" fill="#E2D1B5" stroke="${S}" stroke-width="2.8"/>
+            <!-- Head -->
+            <circle cx="80" cy="66" r="24" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M56 62 C57 38, 103 38, 104 62 C95 50, 65 50, 56 62 Z" fill="#4A3728" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="72" cy="66" r="2.6" fill="${S}"/>
+            <circle cx="88" cy="66" r="2.6" fill="${S}"/>
+            <ellipse cx="66" cy="72" rx="3.8" ry="2" fill="${cheek}"/>
+            <ellipse cx="94" cy="72" rx="3.8" ry="2" fill="${cheek}"/>
+            <path d="M74 73 Q80 78 86 73" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Colorful puzzle cube held in hands -->
+            <rect x="68" y="106" width="24" height="24" rx="5" fill="#FDE68A" stroke="${S}" stroke-width="2.5"/>
+            <line x1="80" y1="106" x2="80" y2="130" stroke="${S}" stroke-width="2"/>
+            <line x1="68" y1="118" x2="92" y2="118" stroke="${S}" stroke-width="2"/>
+            <rect x="70" y="108" width="8" height="8" fill="#FDBA74"/>
+            <rect x="82" y="120" width="8" height="8" fill="#F59E0B"/>
+          </svg>
+        `,
+
+        // 11. FRIENDLY: Welcoming kid waving happily with a warm "Hi!" speech bubble
+        friendly: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FFEDD5"/>
+            <!-- Speech bubble "Hi!" -->
+            <rect x="104" y="22" width="38" height="24" rx="10" fill="#FFF" stroke="${S}" stroke-width="2.4"/>
+            <polygon points="110,45 104,52 118,45" fill="#FFF" stroke="${S}" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="123" y="38" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="#EA580C">Hi!</text>
+            <!-- Shirt -->
+            <rect x="58" y="98" width="44" height="36" rx="15" fill="#FDE68A" stroke="${S}" stroke-width="2.8"/>
+            <!-- Both arms raised waving -->
+            <path d="M58 106 L38 86" stroke="${S}" stroke-width="8" stroke-linecap="round"/>
+            <path d="M58 106 L38 86" stroke="${skin}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M102 106 L122 86" stroke="${S}" stroke-width="8" stroke-linecap="round"/>
+            <path d="M102 106 L122 86" stroke="${skin}" stroke-width="4" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="80" cy="66" r="24" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M56 62 C58 38, 102 38, 104 62 C94 52, 66 52, 56 62 Z" fill="#785A43" stroke="${S}" stroke-width="2.5"/>
+            <!-- Happy curved eyes -->
+            <path d="M68 65 Q72 61 76 65" fill="none" stroke="${S}" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M84 65 Q88 61 92 65" fill="none" stroke="${S}" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="65" cy="71" rx="4" ry="2.2" fill="${cheek}"/>
+            <ellipse cx="95" cy="71" rx="4" ry="2.2" fill="${cheek}"/>
+            <path d="M72 73 Q80 82 88 73 Z" fill="#F87171" stroke="${S}" stroke-width="2.3"/>
+          </svg>
+        `,
+
+        // 12. HELPFUL: Caring kid carrying stacked books / watering plant to help
+        helpful: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#FEF3C7"/>
+            <!-- Shirt -->
+            <rect x="54" y="96" width="42" height="38" rx="14" fill="#FDBA74" stroke="${S}" stroke-width="2.8"/>
+            <!-- Head -->
+            <circle cx="75" cy="64" r="23" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M52 60 C54 38, 96 38, 98 60 C89 50, 61 50, 52 60 Z" fill="#5E4431" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="68" cy="64" r="2.6" fill="${S}"/>
+            <circle cx="82" cy="64" r="2.6" fill="${S}"/>
+            <ellipse cx="62" cy="70" rx="3.8" ry="2" fill="${cheek}"/>
+            <ellipse cx="88" cy="70" rx="3.8" ry="2" fill="${cheek}"/>
+            <path d="M70 71 Q75 76 80 71" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Stack of books being carried helpfully -->
+            <rect x="64" y="102" width="44" height="10" rx="3" fill="#FDE68A" stroke="${S}" stroke-width="2.4"/>
+            <rect x="66" y="112" width="44" height="10" rx="3" fill="#E2D1B5" stroke="${S}" stroke-width="2.4"/>
+            <rect x="64" y="122" width="44" height="10" rx="3" fill="#FED7AA" stroke="${S}" stroke-width="2.4"/>
+            <!-- Helping hand holding books -->
+            <circle cx="62" cy="116" r="6" fill="${skin}" stroke="${S}" stroke-width="2.4"/>
+          </svg>
+        `,
+
+        // 13. SMART: Studious kid wearing round glasses holding an open book with a gold star
+        smart: `
+          <svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="82" r="68" fill="#F7F1E5"/>
+            <!-- Gold star badge top left -->
+            <polygon points="38,24 41,32 50,32 43,37 45,45 38,40 31,45 33,37 26,32 35,32" fill="#FCD34D" stroke="${S}" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Sweater vest -->
+            <rect x="58" y="96" width="44" height="38" rx="14" fill="#9A7B62" stroke="${S}" stroke-width="2.8"/>
+            <!-- Head -->
+            <circle cx="80" cy="64" r="24" fill="${skin}" stroke="${S}" stroke-width="2.8"/>
+            <path d="M56 60 C57 36, 103 36, 104 60 C95 48, 65 48, 56 60 Z" fill="#4A3728" stroke="${S}" stroke-width="2.5"/>
+            <!-- Smart round glasses -->
+            <circle cx="71" cy="64" r="7.5" fill="#FFF" fill-opacity="0.45" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="89" cy="64" r="7.5" fill="#FFF" fill-opacity="0.45" stroke="${S}" stroke-width="2.5"/>
+            <line x1="78.5" y1="64" x2="81.5" y2="64" stroke="${S}" stroke-width="2.5"/>
+            <circle cx="71" cy="64" r="2.3" fill="${S}"/>
+            <circle cx="89" cy="64" r="2.3" fill="${S}"/>
+            <path d="M74 73 Q80 78 86 73" fill="none" stroke="${S}" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Open book -->
+            <path d="M54 110 Q67 106 80 112 Q93 106 106 110 L106 132 Q93 128 80 134 Q67 128 54 132 Z" fill="#FFF" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="80" y1="112" x2="80" y2="134" stroke="${S}" stroke-width="2.2"/>
+          </svg>
+        `
+      };
+
+      return artworks[id] || artworks.cute;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE 13 VOCABULARY ITEMS + SENTENCE QUIZ BANK
+    // =========================================================================
+    const VOCABULARY = [
+      { id: "tall", word: "tall", category: "Height & Build" },
+      { id: "short", word: "short", category: "Height & Build" },
+      { id: "fat", word: "fat", category: "Height & Build" },
+      { id: "thin", word: "thin", category: "Height & Build" },
+      { id: "long hair", word: "long hair", category: "Hair" },
+      { id: "curly hair", word: "curly hair", category: "Hair" },
+      { id: "cute", word: "cute", category: "Personality" },
+      { id: "kind", word: "kind", category: "Personality" },
+      { id: "funny", word: "funny", category: "Personality" },
+      { id: "clever", word: "clever", category: "Personality" },
+      { id: "friendly", word: "friendly", category: "Personality" },
+      { id: "helpful", word: "helpful", category: "Personality" },
+      { id: "smart", word: "smart", category: "Personality" }
+    ];
+
+    // Sentence Quiz Bank:
+    // Covers ALL 13 words across both required sentence patterns:
+    // 1) "He/She is + adjective."
+    // 2) "He/She has (a) + adjective + body part (eyes, mouth, nose, hair, etc.)."
+    const QUIZ_BANK = [
+      // --- Pattern 1: He/She is + adjective ---
+      {
+        artId: "tall",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "tall",
+        distractors: ["short", "fat", "curly hair"],
+        hint: "Look at the measuring ruler — he reaches way up high!"
+      },
+      {
+        artId: "short",
+        pattern: "He / She is + adjective",
+        before: "She is",
+        after: ".",
+        answer: "short",
+        distractors: ["tall", "thin", "long hair"],
+        hint: "She is smaller than the tall sunflower."
+      },
+      {
+        artId: "fat",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "fat",
+        distractors: ["thin", "short", "smart"],
+        hint: "He has a big round tummy and loves yummy snacks."
+      },
+      {
+        artId: "thin",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "thin",
+        distractors: ["fat", "tall", "funny"],
+        hint: "He has a slim body and likes jumping rope."
+      },
+      {
+        artId: "cute",
+        pattern: "He / She is + adjective",
+        before: "She is",
+        after: ".",
+        answer: "cute",
+        distractors: ["tall", "fat", "thin"],
+        hint: "She has sweet cat ears and rosy cheeks."
+      },
+      {
+        artId: "kind",
+        pattern: "He / She is + adjective",
+        before: "She is",
+        after: ".",
+        answer: "kind",
+        distractors: ["funny", "short", "curly hair"],
+        hint: "She is sharing a pretty flower with a little puppy."
+      },
+      {
+        artId: "funny",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "funny",
+        distractors: ["kind", "smart", "long hair"],
+        hint: "He wears silly glasses and makes everyone laugh!"
+      },
+      {
+        artId: "clever",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "clever",
+        distractors: ["fat", "short", "long hair"],
+        hint: "He has a bright lightbulb idea and solves the puzzle!"
+      },
+      {
+        artId: "friendly",
+        pattern: "He / She is + adjective",
+        before: "She is",
+        after: ".",
+        answer: "friendly",
+        distractors: ["thin", "tall", "curly hair"],
+        hint: "She waves both hands and says 'Hi!' with a warm smile."
+      },
+      {
+        artId: "helpful",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "helpful",
+        distractors: ["funny", "short", "fat"],
+        hint: "He helps carry a heavy stack of books."
+      },
+      {
+        artId: "smart",
+        pattern: "He / She is + adjective",
+        before: "He is",
+        after: ".",
+        answer: "smart",
+        distractors: ["fat", "funny", "short"],
+        hint: "He wears round glasses, reads books, and gets a gold star."
+      },
+
+      // --- Pattern 2: He/She has (a) + adjective + body part (eyes, mouth, nose, hair, etc.) ---
+      {
+        artId: "long hair",
+        pattern: "He / She has + adjective + body part",
+        before: "She has",
+        after: ".",
+        answer: "long hair",
+        distractors: ["curly hair", "tall", "kind"],
+        hint: "Look at her hair — it flows all the way down her back!"
+      },
+      {
+        artId: "curly hair",
+        pattern: "He / She has + adjective + body part",
+        before: "He has",
+        after: ".",
+        answer: "curly hair",
+        distractors: ["long hair", "short", "smart"],
+        hint: "Look at his fluffy, bouncy curls!"
+      },
+      {
+        artId: "cute",
+        pattern: "He / She has + adjective + body part",
+        before: "She has",
+        after: "big eyes.",
+        answer: "cute",
+        distractors: ["tall", "fat", "helpful"],
+        hint: "Complete: She has ___ big eyes."
+      },
+      {
+        artId: "friendly",
+        pattern: "He / She has a + adjective + body part",
+        before: "She has a",
+        after: "smiling mouth.",
+        answer: "friendly",
+        distractors: ["thin", "short", "long hair"],
+        hint: "Complete: She has a ___ smiling mouth."
+      },
+      {
+        artId: "funny",
+        pattern: "He / She has a + adjective + body part",
+        before: "He has a",
+        after: "silly face.",
+        answer: "funny",
+        distractors: ["smart", "kind", "curly hair"],
+        hint: "Complete: He has a ___ silly face."
+      }
+    ];
+
+    // =========================================================================
+    // 3. SOUND EFFECTS (Web Audio API) & SPEECH SYNTHESIS (Web Speech API)
+    // =========================================================================
+    let isMuted = false;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.22, delay = 0, vol = 0.13) {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playFlipSound() {
+      playTone(380, 'triangle', 0.09, 0, 0.08);
+      playTone(520, 'triangle', 0.09, 0.04, 0.07);
+    }
+
+    function playMatchSound() {
+      playTone(523.25, 'sine', 0.25, 0, 0.13);
+      playTone(659.25, 'sine', 0.25, 0.08, 0.13);
+      playTone(783.99, 'sine', 0.35, 0.16, 0.14);
+    }
+
+    function playVictoryFanfare() {
+      playTone(523.25, 'sine', 0.24, 0, 0.14);
+      playTone(659.25, 'sine', 0.24, 0.09, 0.14);
+      playTone(783.99, 'sine', 0.24, 0.18, 0.14);
+      playTone(1046.50, 'sine', 0.50, 0.27, 0.15);
+    }
+
+    function playGentleTryAgain() {
+      playTone(240, 'triangle', 0.16, 0, 0.10);
+      playTone(200, 'triangle', 0.20, 0.10, 0.09);
+    }
+
+    function speakEnglish(text, rate = 0.88) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        u.pitch = 1.08;
+        const voices = window.speechSynthesis.getVoices();
+        const chosen = voices.find(v =>
+          v.lang.startsWith('en') && (v.name.includes('Samantha') || v.name.includes('Google US English') || v.name.includes('Natural'))
+        ) || voices.find(v => v.lang.startsWith('en'));
+        if (chosen) u.voice = chosen;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.querySelectorAll('.sound-icon-text').forEach(el => {
+        el.textContent = isMuted ? '🔇' : '🔊';
+      });
+      if (!isMuted) playFlipSound();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 4. MODE NAVIGATION & WORD CARDS MODAL
+    // =========================================================================
+    let activeMode = 'memory';
+
+    function switchMode(mode) {
+      playFlipSound();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeMode = mode;
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.remove('bg-cocoa-700', 'text-cream-50', 'shadow-sm');
+        btn.classList.add('text-cocoa-600', 'hover:text-cocoa-800', 'hover:bg-cream-100/70');
+      });
+      const activeBtn = document.getElementById(`nav-${mode}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-cocoa-700', 'text-cream-50', 'shadow-sm');
+        activeBtn.classList.remove('text-cocoa-600', 'hover:text-cocoa-800', 'hover:bg-cream-100/70');
+      }
+
+      document.querySelectorAll('.game-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${mode}`).classList.remove('hidden');
+
+      if (mode === 'memory') initMemoryGame();
+      if (mode === 'quiz') initQuizGame();
+    }
+
+    function openDictionaryModal() {
+      playFlipSound();
+      const grid = document.getElementById('dictionary-grid');
+      grid.innerHTML = '';
+      VOCABULARY.forEach(item => {
+        const card = document.createElement('button');
+        card.className = 'btn-chunky bg-cream-100 hover:bg-butter-100 border-2 border-cream-300 hover:border-butter-400 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm';
+        card.innerHTML = `
+          <div class="w-24 h-24 sm:w-28 sm:h-28 mb-2">${getCuteIllustrationSVG(item.id)}</div>
+          <span class="font-display font-bold text-base sm:text-lg text-cocoa-800">${item.word}</span>
+          <span class="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold text-apricot-500 bg-apricot-100 px-2.5 py-0.5 rounded-full">
+            🔊 Tap to hear
+          </span>
+        `;
+        card.onclick = () => {
+          playFlipSound();
+          speakEnglish(item.word, 0.85);
+        };
+        grid.appendChild(card);
+      });
+      document.getElementById('dictionary-modal').classList.remove('hidden');
+    }
+
+    function closeDictionaryModal() {
+      playFlipSound();
+      document.getElementById('dictionary-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. GAME 1: MEMORY MATCH (Picture-to-Word Flipping Game)
+    // =========================================================================
+    let memoryPairCount = 6;
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedPairIds = new Set();
+    let memoryMoves = 0;
+    let memoryLock = false;
+
+    function setMemoryDifficulty(pairs) {
+      playFlipSound();
+      memoryPairCount = pairs;
+      const easyBtn = document.getElementById('diff-easy');
+      const hardBtn = document.getElementById('diff-hard');
+      if (pairs === 6) {
+        easyBtn.className = 'px-3 py-1.5 rounded-lg bg-butter-300 text-cocoa-800 shadow-sm transition';
+        hardBtn.className = 'px-3 py-1.5 rounded-lg text-cocoa-600 hover:text-cocoa-800 transition';
+      } else {
+        hardBtn.className = 'px-3 py-1.5 rounded-lg bg-butter-300 text-cocoa-800 shadow-sm transition';
+        easyBtn.className = 'px-3 py-1.5 rounded-lg text-cocoa-600 hover:text-cocoa-800 transition';
+      }
+      initMemoryGame();
+    }
+
+    function initMemoryGame() {
+      flippedIndices = [];
+      matchedPairIds = new Set();
+      memoryMoves = 0;
+      memoryLock = false;
+
+      document.getElementById('memory-win-banner').classList.add('hidden');
+      document.getElementById('mem-pairs-found').textContent = `0/${memoryPairCount}`;
+      document.getElementById('mem-moves').textContent = '0';
+
+      // Pick random subset of vocabulary words for this round
+      const chosenVocab = shuffle(VOCABULARY).slice(0, memoryPairCount);
+
+      // Build pairs: 1 Illustration Card + 1 Word Card per vocabulary item
+      const deck = [];
+      chosenVocab.forEach(item => {
+        deck.push({ pairId: item.id, type: 'picture', word: item.word });
+        deck.push({ pairId: item.id, type: 'word', word: item.word });
+      });
+      memoryCards = shuffle(deck);
+
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+
+      memoryCards.forEach((card, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'perspective-1000 h-32 sm:h-40 cursor-pointer select-none';
+        wrapper.onclick = () => handleCardFlip(idx);
+
+        const frontContent = card.type === 'picture'
+          ? `<div class="w-24 h-24 sm:w-28 sm:h-28 pointer-events-none">${getCuteIllustrationSVG(card.pairId)}</div>`
+          : `<div class="flex flex-col items-center justify-center px-2 text-center pointer-events-none">
+               <span class="font-display font-bold text-lg sm:text-2xl text-cocoa-800 leading-tight">${card.word}</span>
+               <span class="mt-1.5 text-xs font-extrabold text-apricot-500 bg-apricot-100 px-2.5 py-0.5 rounded-full">🔊 Word</span>
+             </div>`;
+
+        wrapper.innerHTML = `
+          <div id="mem-card-inner-${idx}" class="preserve-3d relative w-full h-full">
+            <!-- Card Back (Face Down) -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-butter-200 border-2 border-cocoa-700/30 shadow-chunky flex flex-col items-center justify-center p-2 hover:bg-butter-300/80 transition-colors">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cream-50/90 border border-cocoa-700/20 flex items-center justify-center text-xl sm:text-2xl shadow-sm">
+                🌼
+              </div>
+              <span class="mt-1.5 text-[11px] font-extrabold text-cocoa-700 tracking-wide">Tap to Flip</span>
+            </div>
+
+            <!-- Card Front (Face Up) -->
+            <div id="mem-card-front-${idx}" class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-cream-50 border-2 border-butter-400 shadow-cozy flex items-center justify-center p-2">
+              ${frontContent}
+            </div>
+          </div>
+        `;
+        grid.appendChild(wrapper);
+      });
+    }
+
+    function handleCardFlip(idx) {
+      if (memoryLock) return;
+      const card = memoryCards[idx];
+      if (!card || matchedPairIds.has(card.pairId)) return;
+      if (flippedIndices.includes(idx)) return;
+
+      playFlipSound();
+      const inner = document.getElementById(`mem-card-inner-${idx}`);
+      inner.classList.add('rotate-y-180');
+      flippedIndices.push(idx);
+
+      // Speak the English word aloud whenever a card is flipped so kids hear & learn!
+      speakEnglish(card.word, 0.88);
+
+      if (flippedIndices.length === 2) {
+        memoryMoves++;
+        document.getElementById('mem-moves').textContent = memoryMoves;
+        memoryLock = true;
+
+        const [firstIdx, secondIdx] = flippedIndices;
+        const firstCard = memoryCards[firstIdx];
+        const secondCard = memoryCards[secondIdx];
+
+        if (firstCard.pairId === secondCard.pairId) {
+          // Match found!
+          matchedPairIds.add(firstCard.pairId);
+          document.getElementById('mem-pairs-found').textContent = `${matchedPairIds.size}/${memoryPairCount}`;
+
+          setTimeout(() => {
+            playMatchSound();
+            [firstIdx, secondIdx].forEach(i => {
+              const frontEl = document.getElementById(`mem-card-front-${i}`);
+              frontEl.classList.remove('bg-cream-50', 'border-butter-400');
+              frontEl.classList.add('bg-butter-100', 'border-apricot-500', 'ring-2', 'ring-butter-400/60');
+            });
+            flippedIndices = [];
+            memoryLock = false;
+
+            if (matchedPairIds.size === memoryPairCount) {
+              setTimeout(() => {
+                playVictoryFanfare();
+                speakEnglish("Hooray! You matched every friend!", 0.90);
+                document.getElementById('memory-win-stats').textContent =
+                  `You matched all ${memoryPairCount} pairs in ${memoryMoves} flips!`;
+                document.getElementById('memory-win-banner').classList.remove('hidden');
+              }, 400);
+            }
+          }, 350);
+        } else {
+          // Not a match — flip back smoothly
+          setTimeout(() => {
+            document.getElementById(`mem-card-inner-${firstIdx}`).classList.remove('rotate-y-180');
+            document.getElementById(`mem-card-inner-${secondIdx}`).classList.remove('rotate-y-180');
+            flippedIndices = [];
+            memoryLock = false;
+          }, 950);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. GAME 2: SENTENCE QUIZ ("He/She is ___." & "He/She has ___.")
+    // =========================================================================
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizStars = 0;
+    let quizLocked = false;
+    const QUIZ_TOTAL = 10;
+
+    function initQuizGame() {
+      quizQuestions = shuffle(QUIZ_BANK).slice(0, QUIZ_TOTAL);
+      quizIdx = 0;
+      quizStars = 0;
+      quizLocked = false;
+
+      document.getElementById('quiz-card-container').classList.remove('hidden');
+      document.getElementById('quiz-complete-card').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizLocked = false;
+      const q = quizQuestions[quizIdx];
+
+      document.getElementById('quiz-progress-label').textContent = `Question ${quizIdx + 1} of ${QUIZ_TOTAL}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / QUIZ_TOTAL) * 100}%`;
+      document.getElementById('quiz-stars').textContent = quizStars;
+
+      document.getElementById('quiz-pattern-badge').textContent = `Sentence Pattern: ${q.pattern}`;
+      document.getElementById('quiz-illustration-slot').innerHTML = getCuteIllustrationSVG(q.artId);
+      document.getElementById('quiz-sub-hint').textContent = `💡 ${q.hint}`;
+
+      // Render sentence with blank
+      document.getElementById('quiz-sentence-display').innerHTML = `
+        ${q.before} <span id="quiz-blank-slot" class="inline-block min-w-[110px] border-b-4 border-dashed border-butter-500 text-apricot-500 px-2">______</span>${q.after}
+      `;
+
+      // Render 4 choices
+      const choices = shuffle([q.answer, ...q.distractors]);
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = '';
+
+      choices.forEach(choiceWord => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-chunky bg-cream-50 hover:bg-butter-100 border-2 border-cream-300 hover:border-butter-400 rounded-2xl py-3.5 px-4 font-display font-bold text-lg sm:text-xl text-cocoa-800 shadow-chunky transition-all';
+        btn.textContent = choiceWord;
+        btn.onclick = () => handleQuizChoice(btn, choiceWord, q);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback-bar').innerHTML = `
+        <p class="text-xs sm:text-sm text-cocoa-500 font-bold">Tap the best word to finish the sentence!</p>
+      `;
+
+      setTimeout(() => speakCurrentQuizPrompt(false), 300);
+    }
+
+    function speakCurrentQuizPrompt(slow = false) {
+      const q = quizQuestions[quizIdx];
+      if (!q) return;
+      const rate = slow ? 0.70 : 0.88;
+      if (quizLocked) {
+        // Speak completed full sentence
+        speakEnglish(`${q.before} ${q.answer}${q.after}`, rate);
+      } else {
+        // Speak prompt with pause for blank
+        speakEnglish(`${q.before} ... ${q.after === '.' ? '' : q.after}`, rate);
+      }
+    }
+
+    function handleQuizChoice(btnEl, chosenWord, q) {
+      if (quizLocked) return;
+
+      if (chosenWord === q.answer) {
+        quizLocked = true;
+        quizStars++;
+        document.getElementById('quiz-stars').textContent = quizStars;
+        playMatchSound();
+
+        const fullSentence = `${q.before} ${q.answer}${q.after}`;
+        speakEnglish(`Great job! ${fullSentence}`, 0.90);
+
+        // Fill in the blank visually
+        const blankSlot = document.getElementById('quiz-blank-slot');
+        if (blankSlot) {
+          blankSlot.textContent = q.answer;
+          blankSlot.classList.remove('border-dashed', 'border-butter-500');
+          blankSlot.classList.add('border-solid', 'border-apricot-500', 'bg-butter-100', 'rounded-lg');
+        }
+
+        btnEl.classList.remove('bg-cream-50', 'border-cream-300');
+        btnEl.classList.add('bg-butter-300', 'border-apricot-500', 'ring-2', 'ring-butter-400/60');
+
+        document.getElementById('quiz-feedback-bar').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-butter-100 border border-butter-400 text-cocoa-800 font-extrabold text-xs sm:text-sm animate-pop">
+            <span>⭐ Awesome! "${fullSentence}"</span>
+          </div>
+          <button onclick="nextQuizQuestion()" class="btn-chunky bg-cocoa-700 hover:bg-cocoa-800 text-cream-50 font-extrabold px-5 py-2.5 rounded-xl shadow-chunky-cocoa text-sm animate-pop">
+            Next Question →
+          </button>
+        `;
+      } else {
+        playGentleTryAgain();
+        speakEnglish(chosenWord, 0.88);
+        btnEl.classList.add('animate-wiggle', 'opacity-55', 'bg-cream-200');
+        btnEl.disabled = true;
+
+        document.getElementById('quiz-feedback-bar').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-cream-200 border border-cream-300 text-cocoa-700 font-bold text-xs sm:text-sm">
+            <span>Not "${chosenWord}" — look at the picture and try another word!</span>
+          </div>
+        `;
+      }
+    }
+
+    function nextQuizQuestion() {
+      playFlipSound();
+      quizIdx++;
+      if (quizIdx >= QUIZ_TOTAL) {
+        document.getElementById('quiz-card-container').classList.add('hidden');
+        document.getElementById('quiz-complete-card').classList.remove('hidden');
+        document.getElementById('quiz-final-message').textContent =
+          `You earned ${quizStars} stars describing your best friend!`;
+        playVictoryFanfare();
+        speakEnglish("Superstar! You finished the sentence quiz!", 0.90);
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    window.onload = function () {
+      initMemoryGame();
+    };
+  </script>
+</body>
+</html>
